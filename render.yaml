@@ -1,0 +1,14 @@
+services:
+  - type: web
+    name: fnnan-server
+    runtime: node
+    env: prod
+    plan: free
+    region: frankfurt
+    buildCommand: npm install
+    startCommand: node server.js
+    envVars:
+      - key: MONGODB_URI
+        value: mongodb+srv://fnnan_user:Abod.zx.sh.55@fnnan-cluster.uzfi4va.mongodb.net/fnnanDB?retryWrites=true&w=majority
+      - key: PORT
+        value: 10000

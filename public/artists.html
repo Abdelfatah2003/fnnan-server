@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>الفنانون - منصة التعبير</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: #f9f4fc;
+      color: #333;
+      line-height: 1.8;
+      padding: 40px 20px;
+    }
+    .container {
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+    header {
+      text-align: center;
+      margin-bottom: 40px;
+      color: #6a1b9a;
+    }
+    .artists-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 25px;
+    }
+    .artist-card {
+      background: white;
+      border-radius: 12px;
+      padding: 20px;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+      text-align: right;
+      transition: 0.3s;
+    }
+    .artist-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 20px rgba(0,0,0,0.15);
+    }
+    .artist-name {
+      font-size: 1.3em;
+      color: #4a148c;
+      margin-bottom: 5px;
+    }
+    .artist-art {
+      color: #666;
+      font-weight: bold;
+      margin-bottom: 10px;
+    }
+    .artist-email {
+      font-size: 0.9em;
+      color: #888;
+    }
+    .link {
+      text-align: center;
+      margin-top: 30px;
+    }
+    .link a {
+      color: #6a1b9a;
+      text-decoration: none;
+      font-weight: bold;
+    }
+    .link a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<script>
+  // عرض اسم المستخدم إذا كان مسجّلاً دخوله
+  function showUserBar() {
+    const user = JSON.parse(localStorage.getItem('user'));
+    const userBar = document.getElementById('userBar');
+    const userName = document.getElementById('userName');
+
+    if (user && user.name) {
+      userBar.style.display = 'block';
+      userName.textContent = `مرحباً ${user.name}`;
+    }
+  }
+
+  // تسجيل الخروج
+  function logout() {
+    localStorage.removeItem('authToken');
+    localStorage.removeItem('user');
+    alert('تم تسجيل الخروج');
+    location.reload(); // إعادة التحميل
+  }
+
+  // تشغيل الدالة عند تحميل الصفحة
+  showUserBar();
+</script>
+<body>
+  <!-- شريط المستخدم -->
+<div id="userBar" style="background:#6a1b9a; color:white; padding:10px; text-align:center; display:none;">
+  <span id="userName"></span>
+  <button onclick="logout()" style="margin:0 10px; padding:5px 10px; font-size:14px;">تسجيل الخروج</button>
+</div>
+  <div class="container">
+    <header>
+      <h1>🎨 الفنانين في منصة التعبير</h1>
+      <p>مجتمع فني لا يخشى التعبير</p>
+    </header>
+
+    <div class="artists-grid" id="artistsList">
+      <!-- سيتم تعبئة الفنانين هنا تلقائياً -->
+    </div>
+
+    <div class="link">
+      <a href="register.html">انضم إلى المجتمع</a>
+    </div>
+  </div>
+
+  <script>
+    // تحميل الفنانين من الخادم
+    async function loadArtists() {
+      try {
+        const response = await fetch('http://localhost:5000/api/users');
+        const artists = await response.json();
+
+        const container = document.getElementById('artistsList');
+
+        if (artists.length === 0) {
+          container.innerHTML = '<p style="text-align:center; grid-column: 1 / -1;">لا يوجد فنانين بعد. كن أول من ينضم!</p>';
+          return;
+        }
+
+        // إنشاء بطاقة لكل فنان
+        artists.forEach(artist => {
+          const card = document.createElement('div');
+          card.className = 'artist-card';
+          card.innerHTML = `
+            <div class="artist-name">${artist.name}</div>
+            <div class="artist-art">مجال الفن: ${artist.artType}</div>
+            <div class="artist-email">${artist.email}</div>
+          `;
+          container.appendChild(card);
+        });
+      } catch (error) {
+        console.error('خطأ في تحميل الفنانين:', error);
+        document.getElementById('artistsList').innerHTML = 
+          '<p style="color:red; text-align:center;">فشل تحميل البيانات</p>';
+      }
+    }
+
+    // تشغيل الدالة عند تحميل الصفحة
+    loadArtists();
+  </script>
+</body>
+</html>

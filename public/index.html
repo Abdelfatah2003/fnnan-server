@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>منصة التعبير - تبادل الفن والفعاليات</title>
+  <style>
+    /* تنسيق عام */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+      color: #333;
+      line-height: 1.8;
+      text-align: right;
+    }
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 20px;
+    }
+
+    /* الهيدر */
+    header {
+      background: #6a1b9a;
+      color: white;
+      padding: 20px 0;
+      text-align: center;
+      border-radius: 12px 12px 0 0;
+      margin-bottom: 30px;
+    }
+    header h1 {
+      font-size: 2.5em;
+      margin-bottom: 10px;
+    }
+    header p {
+      font-size: 1.2em;
+      opacity: 0.9;
+    }
+
+    /* الأزرار */
+    .buttons {
+      margin: 20px 0;
+    }
+    .btn {
+      display: inline-block;
+      padding: 12px 25px;
+      margin: 0 10px;
+      font-size: 1.1em;
+      text-decoration: none;
+      border-radius: 50px;
+      font-weight: bold;
+      transition: 0.3s;
+    }
+    .btn-primary {
+      background: #4a148c;
+      color: white;
+    }
+    .btn-primary:hover {
+      background: #7b1fa2;
+    }
+    .btn-outline {
+      border: 2px solid #4a148c;
+      color: #4a148c;
+    }
+    .btn-outline:hover {
+      background: #4a148c;
+      color: white;
+    }
+
+    /* قسم الفعاليات القادمة */
+    .events {
+      background: white;
+      padding: 25px;
+      border-radius: 12px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+      margin: 30px 0;
+    }
+    .events h2 {
+      color: #6a1b9a;
+      margin-bottom: 15px;
+      text-align: center;
+    }
+    .event-card {
+      background: #f3e5f5;
+      padding: 15px;
+      margin: 10px 0;
+      border-radius: 8px;
+      border-right: 4px solid #9c27b0;
+    }
+
+    /* التذييل */
+    footer {
+      text-align: center;
+      padding: 20px;
+      margin-top: 30px;
+      color: #666;
+      font-size: 0.9em;
+    }
+
+    /* تصميم متجاوب */
+    @media (max-width: 768px) {
+      header h1 {
+        font-size: 2em;
+      }
+      .btn {
+        display: block;
+        width: 80%;
+        margin: 10px auto;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- شريط المستخدم -->
+<div id="userBar" style="background:#6a1b9a; color:white; padding:10px; text-align:center; display:none;">
+  <span id="userName"></span>
+  <button onclick="logout()" style="margin:0 10px; padding:5px 10px; font-size:14px;">تسجيل الخروج</button>
+</div>
+
+  <div class="container">
+    <header>
+      <h1>منصة التعبير</h1>
+      <p>حيث يُسمَع صوت كل فنان</p>
+      <div class="buttons">
+        <a href="#" class="btn btn-primary">انضم الآن مجاناً</a>
+        <a href="#" class="btn btn-outline">تصفح الأعمال</a>
+      </div>
+    </header>
+
+    <section class="events">
+      <h2>🎨 الفعاليات القادمة</h2>
+      <div class="event-card">
+        <strong>ورشة رسم تجريدي</strong><br>
+        التاريخ: 15 أبريل 2025<br>
+        المكان: القاهرة، مصر
+      </div>
+      <div class="event-card">
+        <strong>مساء شعري حر</strong><br>
+        التاريخ: 20 أبريل 2025<br>
+        المكان: جدة، السعودية
+      </div>
+    </section>
+
+    <section>
+      <h2 style="text-align:center; color:#6a1b9a;"> artworks من جميع أنحاء العالم</h2>
+      <p style="text-align:center; font-size:1.1em;">
+        شارك لوحاتك، قصائدك، موسيقاك، أو حتى أفكارك... لا يوجد خطأ في التعبير.
+      </p>
+    </section>
+
+    <footer>
+      &copy; 2025 منصة التعبير. جميع الحقوق محفوظة.<br>
+      <small>موقع لبناء مجتمع فني لا يخشى التعبير.</small>
+    </footer>
+  </div>
+
+</body>
+</html>

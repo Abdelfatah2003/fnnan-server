@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>انضم إلى منصة التعبير</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: #f3e5f5;
+      color: #333;
+      line-height: 1.8;
+      padding: 40px;
+    }
+    .container {
+      max-width: 500px;
+      margin: 0 auto;
+      background: white;
+      padding: 30px;
+      border-radius: 15px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    }
+    h1 {
+      text-align: center;
+      color: #6a1b9a;
+      margin-bottom: 20px;
+    }
+    label {
+      display: block;
+      margin: 15px 0 5px;
+      font-weight: bold;
+      color: #4a148c;
+    }
+    input {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      font-size: 16px;
+      margin-bottom: 15px;
+    }
+    button {
+      background: #6a1b9a;
+      color: white;
+      padding: 12px 25px;
+      border: none;
+      border-radius: 8px;
+      font-size: 16px;
+      cursor: pointer;
+      width: 100%;
+    }
+    button:hover {
+      background: #4a148c;
+    }
+    .link {
+      text-align: center;
+      margin-top: 20px;
+      color: #666;
+    }
+    .link a {
+      color: #6a1b9a;
+      text-decoration: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>انضم إلى منصة التعبير</h1>
+    <p style="text-align:center; font-size:1.1em;">أين يُسمَع صوت كل فنان</p>
+
+    <form id="registerForm">
+      <label>الاسم الكامل</label>
+      <input type="text" id="name" required />
+
+      <label>البريد الإلكتروني</label>
+      <input type="email" id="email" required />
+
+      <label>كلمة المرور</label>
+      <input type="password" id="password" required />
+
+      <label>مجال الفن (مثل: رسم، موسيقى، شعر...)</label>
+      <input type="text" id="artType" required />
+
+      <button type="submit">إنشاء الحساب</button>
+    </form>
+
+    <div class="link">
+      لديك حساب؟ <a href="index.html">سجل الدخول</a>
+    </div>
+  </div>
+
+  <script>
+    // إرسال البيانات إلى الخادم
+    document.getElementById('registerForm').addEventListener('submit', async (e) => {
+      e.preventDefault(); // منع إعادة تحميل الصفحة
+
+      const name = document.getElementById('name').value;
+      const email = document.getElementById('email').value;
+      const password = document.getElementById('password').value;
+      const artType = document.getElementById('artType').value;
+
+      const response = await fetch('http://localhost:5000/api/register', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({ name, email, password, artType })
+      });
+
+      const result = await response.json();
+
+      if (response.ok) {
+        alert('تم التسجيل بنجاح! أهلاً بك في منصة التعبير 🎨');
+        window.location.href = 'index.html'; // العودة للرئيسية
+      } else {
+        alert('خطأ: ' + result.message);
+      }
+    });
+  </script>
+</body>
+</html>

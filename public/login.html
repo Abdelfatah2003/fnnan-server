@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>تسجيل الدخول - منصة التعبير</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: #f3e5f5;
+      color: #333;
+      line-height: 1.8;
+      padding: 40px;
+    }
+    .container {
+      max-width: 500px;
+      margin: 0 auto;
+      background: white;
+      padding: 30px;
+      border-radius: 15px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    }
+    h1 {
+      text-align: center;
+      color: #6a1b9a;
+      margin-bottom: 20px;
+    }
+    label {
+      display: block;
+      margin: 15px 0 5px;
+      font-weight: bold;
+      color: #4a148c;
+    }
+    input {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      font-size: 16px;
+      margin-bottom: 15px;
+    }
+    button {
+      background: #6a1b9a;
+      color: white;
+      padding: 12px 25px;
+      border: none;
+      border-radius: 8px;
+      font-size: 16px;
+      cursor: pointer;
+      width: 100%;
+    }
+    button:hover {
+      background: #4a148c;
+    }
+    .link {
+      text-align: center;
+      margin-top: 20px;
+      color: #666;
+    }
+    .link a {
+      color: #6a1b9a;
+      text-decoration: none;
+    }
+    .success {
+      text-align: center;
+      padding: 15px;
+      background: #e8f5e9;
+      color: #2e7d32;
+      border-radius: 8px;
+      margin: 20px 0;
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>مرحباً بك مجدداً</h1>
+    <p style="text-align:center;">سجل دخولك إلى منصة التعبير</p>
+
+    <!-- رسالة نجاح -->
+    <div id="successMsg" class="success">
+      مرحباً بك! تم تسجيل الدخول بنجاح 🎉
+    </div>
+
+    <!-- نموذج الدخول -->
+    <form id="loginForm">
+      <label>البريد الإلكتروني</label>
+      <input type="email" id="email" required />
+
+      <label>كلمة المرور</label>
+      <input type="password" id="password" required />
+
+      <button type="submit">تسجيل الدخول</button>
+    </form>
+
+    <div class="link">
+      ليس لديك حساب؟ <a href="register.html">أنشئ حساباً</a>
+    </div>
+  </div>
+
+  <script>
+  document.getElementById('loginForm').addEventListener('submit', async (e) => {
+    e.preventDefault();
+
+    const email = document.getElementById('email').value;
+    const password = document.getElementById('password').value;
+
+    try {
+      const response = await fetch('http://localhost:5000/api/login', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({ email, password })
+      });
+
+      const result = await response.json();
+
+      if (response.ok) {
+        // ✅ نجاح: احفظ الـ Token وبيانات المستخدم
+        localStorage.setItem('authToken', result.token);
+        localStorage.setItem('user', JSON.stringify(result.user));
+
+        // أظهر رسالة النجاح
+        document.getElementById('successMsg').style.display = 'block';
+        document.getElementById('loginForm').style.display = 'none';
+
+        // بعد 2 ثانية، انتقل إلى الصفحة الرئيسية
+        setTimeout(() => {
+          window.location.href = 'welcome.html';
+        }, 2000);
+      } else {
+        alert('خطأ: ' + result.message);
+      }
+    } catch (error) {
+      alert('فشل الاتصال بالخادم');
+    }
+  });
+</script>
+</body>
+</html>
